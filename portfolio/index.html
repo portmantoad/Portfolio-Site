@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="en" data-pt-widths="phone:900">
+  <head>
+    <meta charset="utf-8" />
+        <script>document.documentElement.classList.add("is-loading");</script>
+    <link rel="preload" as="image" href="img/drew-portrait.webp" fetchpriority="high" />
+    <link rel="preload" as="fetch" href="../portamento/packs/marker/pack.json" crossorigin />
+    <link rel="preload" as="fetch" href="../portamento/packs/paper/papers.json" crossorigin />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Drew Schorno: Design, Code, Writing</title>
+    <meta
+      name="description"
+      content="Drew Schorno is a designer, frontend engineer, and writer building new narrative formats for the open web."
+    />
+    <link rel="canonical" href="https://drewschorno.com/portfolio/" />
+
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://drewschorno.com/portfolio/" />
+    <meta property="og:title" content="Drew Schorno: Design, Code, Writing" />
+    <meta
+      property="og:description"
+      content="Design Engineer, writer, and clown school graduate. Inventor of the Date Me Doc format. Designed an album cover for Pitbull."
+    />
+    <meta property="og:image" content="https://drewschorno.com/portfolio/img/drew-portrait.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Drew Schorno",
+        "url": "https://drewschorno.com/",
+        "email": "mailto:dschorno@gmail.com",
+        "jobTitle": "Design Engineer, Creative Technologist, and Writer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "San Francisco",
+          "addressRegion": "CA",
+          "addressCountry": "US"
+        },
+        "sameAs": [
+          "https://github.com/portmantoad",
+          "https://arcove.substack.com"
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    />
+    <link rel="preload" href="fonts/drew-brush-2011-patina.ttf?v=2" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="fonts/drew-ballpoint.ttf?v=4" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="../portamento/portamento.css?v=0.2.0" />
+
+    <style>
+      @font-face {
+        font-family: "Drew Brush 2011";
+        src: url("fonts/drew-brush-2011-patina.ttf?v=2") format("truetype");
+        font-weight: 400 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Drew Ballpoint";
+        src: url("fonts/drew-ballpoint.ttf?v=4") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        --paper: #f5f1e8;
+        --paper-deep: #ece6d9;
+        --ink: #171512;
+        --ink-muted: #5a5349;
+        --ink-faint: #847b6e;
+        --rule: rgba(23, 21, 18, 0.16);
+        --rule-strong: rgba(23, 21, 18, 0.34);
+        --accent: #c53b27;
+
+        --font-display: "Drew Brush 2011", "Newsreader", Georgia, serif;
+        --font-hand: "Drew Ballpoint", "Newsreader", Georgia, serif;
+        --font-serif: "Newsreader", Georgia, serif;
+        --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+        --pt-body-width: min(74rem, 90vw);
+        --pt-col-gap: clamp(0.75rem, 1.8vw, 1.5rem);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html { font-size: clamp(100%, 87.5% + 0.25vw, 125%); scroll-behavior: smooth; background: #f4f1e8; color: var(--ink); -webkit-font-smoothing: antialiased; }
+      body { margin: 0; font-family: var(--font-sans); line-height: 1.6; overflow-x: clip; background: #f4f1e8 url("../portamento/packs/paper/watercolor.jpg") 0 0 / 256px 256px fixed; transition: opacity 650ms ease; }
+      html.is-loading body { opacity: 0; }
+      @media (prefers-reduced-motion: reduce) {
+        body { transition: none; }
+        html.is-loading body { opacity: 1; }
+      }
+      img, video { display: block; width: 100%; height: auto; }
+      h1, h2, h3, p, ul { margin-top: 0; }
+      ul { list-style: none; padding: 0; }
+
+      a {
+        color: inherit;
+        text-decoration-color: var(--rule-strong);
+        text-underline-offset: 0.2em;
+        transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+      }
+      a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+      /* Opt-in full-column fill for lists/cards inside a Portamento layer */
+      pt-layer.fill > .pt-layer__inner,
+      pt-layer.fill > .pt-layer__inner > * { width: 100%; }
+
+      /* Scroll progress hairline */
+      .scroll-rail {
+        position: fixed;
+        inset: 0 0 auto;
+        height: 3px;
+        z-index: 100;
+        background: var(--accent);
+        transform-origin: left center;
+        transform: scaleX(var(--pt-page-progress, 0));
+        pointer-events: none;
+      }
+
+      /* Custom font helpers */
+      .display {
+        font-family: var(--font-display);
+        font-weight: 400;
+        font-feature-settings: "kern" 1, "calt" 1;
+      }
+      .hand {
+        font-family: var(--font-hand);
+        font-feature-settings: "kern" 1, "calt" 1;
+      }
+      .mono { font-family: var(--font-mono); }
+      .serif { font-family: var(--font-serif); }
+
+      /* Hero */
+      .hero__photo { height: 112lvh; }
+      .hero__photo img { height: 100%; object-fit: cover; object-position: center 28%; }
+      .hero__content { min-height: 100lvh; align-content: center; padding: clamp(2.5rem, 6vw, 5rem) 0; }
+      .hero__title { font-size: clamp(2.4rem, 7.5vw, 5.2rem); line-height: 1.02; margin: 0; }
+      .hero__lead { font-size: clamp(1.32rem, 1.85vw, 1.6rem); line-height: 1.48; margin: 0; filter: invert(); }
+      .hero__lead p { margin: 0; }
+      .hero__avail { font-size: 0.95rem; color: var(--ink-muted); max-width: 48ch; margin-bottom: 1.1rem; }
+      .inline-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.1rem; }
+
+      /* Buttons & links */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 500;
+        padding: 0.56rem 0.95rem;
+        text-decoration: none;
+        border: 1px solid var(--ink);
+      }
+      .btn--primary { background: var(--ink); color: var(--paper); }
+      .btn--primary:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+      .btn--ghost { border-color: var(--rule-strong); }
+      .btn--ghost:hover { border-color: var(--accent); }
+      .link-bar { font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.85rem; }
+      .underline-link {
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        font-weight: 500;
+        text-decoration: none;
+        border-bottom: 1.5px solid var(--accent);
+        padding-bottom: 0.15rem;
+      }
+
+      /* Section headers & bands */
+      .band { display: flex; align-items: center; padding: clamp(5rem, 10vw, 9rem) 0; border-bottom: 1px solid rgba(23, 21, 18, 0.1); }
+      .band--demos { padding: clamp(3.5rem, 6vw, 5.5rem) 0 clamp(5rem, 10vw, 8.5rem); }
+      .band > pt-row { width: 100%; }
+      .split-hero { border-top: 1px solid rgba(23, 21, 18, 0.08); border-bottom: 1px solid rgba(23, 21, 18, 0.08); }
+      .split-hero__row { position: relative; pointer-events: none; min-height: 100lvh; align-content: center; padding: clamp(2.5rem, 6vw, 5rem) 0; }
+      .split-hero__copy { pointer-events: auto; }
+      .split-hero__media { display: block; width: 100%; height: 112lvh; }
+      @media (max-width: 899px) {
+        .split-hero__row { min-height: auto; padding: 66lvh 0 2.5rem; }
+        .split-hero__copy {
+          background: #f4f1e8 url("../portamento/packs/paper/watercolor.jpg") 0 0 / 256px 256px;
+          padding: 1.75rem 1.25rem;
+          border: 1px solid var(--rule-strong);
+        }
+        .pt-card__title-link { height: 64lvh; }
+        .patina-hero__title-link { padding-bottom: 34lvh; }
+        .rk-hero__title-link { padding-top: 0; padding-bottom: 30lvh; }
+        .rk-hero__title { font-size: 5.5cqi; }
+      }
+      .section-head { padding: clamp(5.5rem, 11vw, 9.5rem) 0 clamp(2rem, 4vw, 3.5rem); }
+      #work { padding-bottom: 0; }
+      #work + .band { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+      .section-head__rule { border-bottom: 1px solid var(--rule-strong); padding-bottom: 0.75rem; }
+      .section-head__title { font-size: clamp(1.65rem, 2.8vw, 2.2rem); margin: 0; }
+      .section-head__meta { font-size: 1.35rem; opacity: 0.82; }
+
+      /* Project spreads */
+      .media-frame {
+        display: block;
+        border: 1px solid var(--rule-strong);
+        background: var(--paper-deep);
+        overflow: hidden;
+      }
+      .media-frame img { aspect-ratio: 16 / 10; object-fit: cover; transition: transform 0.35s ease; }
+      .media-frame--contain img { object-fit: contain; background: #ebe6dc; padding: 0.75rem; }
+      .media-frame--natural img { aspect-ratio: auto; }
+      .media-frame:hover img { transform: scale(1.02); }
+      .pt-card { display: block; position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .pt-card__bg { width: 100%; height: 100%; object-fit: cover; }
+      .pt-card__title-link { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; width: 100%; height: 100lvh; text-decoration: none; pointer-events: auto; }
+      .pt-card__stage { position: relative; width: 90%; aspect-ratio: 1600 / 411; }
+      .pt-card__word { position: absolute; inset: 0; display: flex; align-items: stretch; }
+      .pt-card__word--ink { mix-blend-mode: multiply; filter: saturate(2); }
+      .pt-card__letter { flex: 0 0 var(--lw); height: 100%; }
+      .pt-card__letter pt-filmstrip { width: 100%; height: 100%; display: block; }
+      .pt-card__scribble-wrap { position: absolute; inset: 0; pointer-events: none; }
+      .pt-card__scribble { position: absolute; left: 0; top: 58%; width: 100%; translate: 1% -50%; object-fit: contain !important; }
+      .patina-hero {
+        width: 100%; height: 100%;
+        background: #141316 url("img/patina-hero/empty.webp") center / cover no-repeat;
+      }
+      .patina-hero__title-link { display: flex; align-items: center; justify-content: center; width: 100%; text-decoration: none; pointer-events: auto; }
+      .patina-hero__print { width: min(920px, 82%); aspect-ratio: 1596 / 602; overflow: hidden; border: 1px solid #5a5a5a; background: #141316; }
+      .patina-hero__print img { display: block; width: 100%; height: auto; animation: patina-loop 1s steps(12) infinite; }
+      @keyframes patina-loop { to { transform: translateY(-100%); } }
+      .rk-hero { display: block; position: relative; width: 100%; height: 112lvh; background: #000; overflow: hidden; }
+      .rk-hero__bg {
+        position: absolute; inset: 0;
+        background: url("img/rk-title/out_mid.webp") center 0% / 100% 2000% no-repeat;
+        animation: 1250ms steps(19) 0s infinite alternate rk-strip;
+      }
+      .rk-hero__face {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: 39% 43%;
+        mix-blend-mode: color-burn;
+      }
+      .rk-hero__eye-fade { position: absolute; inset: 0; pointer-events: none; }
+      .rk-hero__eye {
+        position: absolute; top: 39%; left: 43%; height: 90%; aspect-ratio: 545 / 1878;
+        transform: translate(-50%, -40%);
+        background: url("img/rk-title/eye_anim.png") center 0% / auto 600% no-repeat;
+        animation: 667ms steps(5) 0s infinite rk-strip;
+      }
+      .rk-hero__eye2-wrap { position: absolute; inset: 0; width: 38%; overflow: hidden; pointer-events: none; mix-blend-mode: difference; }
+      .rk-hero__eye2 {
+        position: absolute; top: 0; left: 18%; height: 100%; aspect-ratio: 545 / 1878;
+        background: url("img/rk-title/eye_anim.png") center 0% / auto 1300% no-repeat;
+        animation: 2167ms steps(12) 0s infinite rk-strip;
+      }
+      .rk-hero__title-stage { container-type: inline-size; }
+      .rk-hero__title-link {
+        display: flex; justify-content: flex-end; align-items: center;
+        width: 100%; padding-right: 5%; padding-top: 16lvh;
+        text-decoration: none; pointer-events: auto;
+      }
+      .rk-hero__title {
+        display: inline-block;
+        margin: 0; padding: 0;
+        text-indent: -0.7em;
+        font-size: 3.2cqi;
+        font-weight: 700;
+        line-height: 1.5;
+        letter-spacing: 1em;
+        font-family: "American Typewriter", monospace;
+        color: #b7955f;
+        background: #000;
+        mix-blend-mode: hard-light;
+        animation: 10s linear infinite alternate rk-hue, 5s rk-blurin both;
+      }
+      @keyframes rk-strip { 0% { background-position: center 0%; } 100% { background-position: center 100%; } }
+      @keyframes rk-blurin { 0% { filter: blur(0.15em); } 100% { filter: blur(0.03em); } }
+      @keyframes rk-hue {
+        0% { color: oklch(0.8 0.17 0); }
+        25% { color: oklch(0.8 0.17 120); }
+        50% { color: oklch(0.8 0.17 240); }
+        100% { color: oklch(0.8 0.17 360); }
+      }
+      .caption { font-size: 1.35rem; line-height: 1.3; margin: 0.75rem 0 0; opacity: 0.88; }
+      .caption--marker { display: block; opacity: 1; filter: invert(); }
+      .caption--marker p { margin: 0; }
+      .project__title { font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: 1.2; margin-bottom: 0.4rem; }
+      .project__subtitle { font-family: var(--font-hand); font-size: 2rem; color: var(--ink-muted); margin-bottom: 1rem; text-wrap: balance; }
+      .project__desc { font-size: 0.98rem; line-height: 1.65; margin-bottom: 1.15rem; }
+      .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
+      .tags li {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        padding: 0.2rem 0.55rem;
+        border: 1px solid var(--rule-strong);
+        color: var(--ink-muted);
+        background: rgba(255, 255, 255, 0.35);
+      }
+
+      /* Earlier work ledger */
+      .ledger { padding-bottom: clamp(5rem, 10vw, 8.5rem); }
+      .ledger__row { padding: 1.75rem 0; border-bottom: 1px solid var(--rule); }
+      .ledger__year { font-size: 0.78rem; color: var(--ink-faint); }
+      .ledger__name { font-size: 1.7rem; font-weight: 400; line-height: 1.2; }
+      .ledger__role { display: block; font-size: 0.72rem; color: var(--ink-muted); margin-top: 0.2rem; }
+      .ledger__detail { margin: 0; font-size: 0.95rem; color: var(--ink-muted); }
+      .ledger__detail strong { color: var(--ink); font-weight: 500; }
+
+      /* Writing */
+      .writing { padding-bottom: clamp(5.5rem, 11vw, 9rem); }
+      .writing__intro { color: var(--ink-muted); margin-bottom: 1.2rem; }
+      .writing__stats { font-size: 0.78rem; border-left: 2px solid var(--accent); padding-left: 0.9rem; margin-bottom: 1.4rem; }
+      .essay-list li { border-bottom: 1px solid var(--rule); }
+      .essay-list a { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; text-decoration: none; }
+      .essay-list__title { font-size: 1.7rem; line-height: 1.2; }
+      .essay-list__sub { display: block; font-size: 0.88rem; color: var(--ink-muted); margin-top: 0.15rem; }
+      .essay-list__arrow { font-size: 0.85rem; color: var(--ink-faint); flex-shrink: 0; }
+
+      /* Footer */
+      .footer { background: var(--ink); color: var(--paper); padding: clamp(5.5rem, 11vw, 9rem) 0 clamp(6rem, 10vw, 9rem); }
+      .footer a { color: var(--paper); text-decoration-color: rgba(245, 241, 232, 0.35); }
+      .footer a:hover { color: #f0846f; text-decoration-color: #f0846f; }
+      .footer__title { font-size: clamp(2.2rem, 4.4vw, 3.6rem); font-weight: 400; line-height: 1.15; margin-bottom: 1.1rem; filter: invert(); }
+      .footer__lead { color: rgba(245, 241, 232, 0.78); max-width: 48ch; margin-bottom: 1.75rem; }
+      .footer__email { display: inline-block; font-size: clamp(1rem, 1.8vw, 1.3rem); padding: 0.7rem 1.2rem; border: 1px solid rgba(245, 241, 232, 0.4); text-decoration: none; }
+      .footer__email:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+      .footer__offers li { padding: 0.9rem 0; border-top: 1px solid rgba(245, 241, 232, 0.16); }
+      .footer__offers li:last-child { border-bottom: 1px solid rgba(245, 241, 232, 0.16); }
+      .footer__offer-title { font-size: 1.75rem; line-height: 1.25; display: block; margin-bottom: 0.25rem; filter: invert(); }
+      .footer__offer-desc { font-size: 0.9rem; color: rgba(245, 241, 232, 0.72); margin: 0; }
+      .colophon { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(245, 241, 232, 0.16); font-size: 0.76rem; color: rgba(245, 241, 232, 0.62); }
+
+      /* Scroll nag (from Rooster King) */
+      .scrollnag {
+        --padding-x: 1.5rem;
+        background: #222;
+        color: #fff;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        text-decoration: none;
+        padding: 0.75rem calc(var(--padding-x) + 0.75rem + 0.4rem) 0.75rem var(--padding-x);
+        position: fixed;
+        bottom: 0;
+        left: 50%;
+        translate: -50% 0;
+        transition: all 1000ms;
+        z-index: 10000;
+        cursor: pointer;
+      }
+      .scrollnag:hover { color: #fff; }
+      .scrollnag:not(.visible) {
+        translate: -50% 100%;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .scrollnag .arrow {
+        width: 0.4rem;
+        height: 0.4rem;
+        border-bottom: 2px solid currentColor;
+        border-right: 2px solid currentColor;
+        rotate: 45deg;
+        position: absolute;
+        right: var(--padding-x);
+        top: 50%;
+        translate: 0 -50%;
+        animation: var(--duration) ease infinite scrollnag both;
+      }
+      @keyframes scrollnag {
+        0% { translate: 0 -30%; }
+        100% { translate: 0 -150%; opacity: 0; }
+      }
+    </style>
+  </head>
+
+  <body class="pt-page-progress">
+    <div class="scroll-rail" aria-hidden="true"></div>
+
+    <main>
+      <!-- Hero -->
+      <pt-frame scene clip min-height="100lvh">
+        <pt-layer cols="full @phone:left..8" pinned blend="multiply" style="z-index: 0">
+          <pt-anim
+            class="hero__photo"
+            timeline="--pt-scene"
+            range="cover 0% exit-crossing 100%"
+            y-from="0lvh"
+            y-to="-10lvh"
+          >
+            <img fetchpriority="high" src="img/drew-portrait.webp" alt="Risograph-printed portrait of Drew Schorno in a ball pit" />
+          </pt-anim>
+        </pt-layer>
+
+        <pt-row wrap stack-below="0px" row-gap="1.4rem" class="hero__content">
+          <pt-layer cols="1..12 @phone:7..12" align-x="0" blend="multiply" timeline="--pt-scene" range="exit-crossing 0% exit-crossing 100%" y-from="0px" y-to="0px @phone:-5rem">
+            <h1 class="display hero__title">DESIGN, CODE, WRITING</h1>
+          </pt-layer>
+
+          <pt-layer cols="1..12 @phone:7..12" align-x="0" class="fill" blend="multiply" timeline="--pt-scene" range="exit-crossing 0% exit-crossing 100%" y-from="0px" y-to="0px @phone:-2rem">
+            <pt-text strokes="marker" color="#fff" reveal="none" class="hand hero__lead">
+              <p>My name is Drew Schorno and I'm a design engineer, writer, and clown school graduate based in San Francisco. At bars I like to tell people that I designed an album cover for Pitbull and was the inventor of the Date Me Doc<sup>TM</sup>. Currently vibecoding AI-driven UX testing suites, physics-based media simulators, and tools for building multimedia narrative websites.</p>
+            </pt-text>
+          </pt-layer>
+
+          <pt-layer cols="1..12 @phone:8..12" align-x="0" class="fill" timeline="--pt-scene" range="exit-crossing 0% exit-crossing 100%" y-from="0px" y-to="0px @phone:3.5rem">
+            <pt-surface kind="paper:cream" pad="lg" reveal="none">
+              <p class="hero__avail">
+                Open to part-time / contract work, creative collaborations, or the right full-time role.
+              </p>
+              <div class="inline-row">
+                <a class="btn btn--primary" href="mailto:dschorno@gmail.com">Email me</a>
+                <a class="btn btn--ghost" href="https://secretary.drewschorno.com" target="_blank" rel="noopener">Ask my AI Secretary ↗</a>
+              </div>
+              <div class="inline-row mono link-bar">
+                <a href="https://x.com/dschorno" target="_blank" rel="noopener">Twitter</a>
+                <a href="https://github.com/portmantoad" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://arcove.substack.com" target="_blank" rel="noopener">Substack</a>
+              </div>
+            </pt-surface>
+          </pt-layer>
+        </pt-row>
+      </pt-frame>
+
+      <!-- Recent Work Header -->
+      <pt-frame id="work" class="section-head">
+        <pt-layer cols="body" class="fill">
+            <h2 style="font-family: var(--font-hand); font-size: 4rem; text-align: center; margin-bottom: 0;">Projects:</h2>
+        </pt-layer>
+      </pt-frame>
+
+      <!-- 01: DXTS -->
+      <pt-frame scene clip class="band" min-height="auto @phone:82lvh">
+        <pt-row wrap stack-below="phone" row-gap="3rem">
+          <pt-layer cols="1..7" align-y="0.5" parallax="1 @phone:1.22">
+            <a class="media-frame media-frame--natural" href="https://github.com/portmantoad/dxts" target="_blank" rel="noopener">
+              <video autoplay loop muted playsinline poster="img/work-dxts.webp">
+                <source src="img/dxts-misfits-patina.mp4" type="video/mp4" />
+              </video>
+            </a>
+            <p class="hand caption">Three agents: /cardshark (IA), /peeper (critique), and /homunc (playtesting).</p>
+          </pt-layer>
+
+          <pt-layer cols="8..12" align-x="0" align-y="0.5">
+            <article>
+              <h3 class="display project__title">DXTS — Drew's eXperience Testing Suite</h3>
+              <p class="serif project__subtitle">Cheap usability testing for your vibecoded slop app</p>
+              <p class="project__desc">
+                A set of three AI-powered tools for testing your software at various stages: card sorts and IA (<code>/cardshark</code>), screen and design-system checks (<code>/peeper</code>), and persona playtests with simulated human vision and inputs (<code>/homunc</code>). Fresh-context agents run inside a harness that simulates human vision and inputs—including low-vision and keyboard-only users. Calibrated against published HCI datasets.
+              </p>
+              <a class="underline-link" href="https://github.com/portmantoad/dxts" target="_blank" rel="noopener">View on GitHub ↗</a>
+            </article>
+          </pt-layer>
+
+          <pt-layer cols="1..12 @phone:2..7" align-y="0.5" parallax="1 @phone:1.14">
+            <div class="media-frame media-frame--natural">
+              <img loading="lazy" decoding="async" src="img/work-dxts-bench.png" alt="Benchmark chart comparing broken twin versus fixed twin task completion rates and median simulated time" />
+            </div>
+            <p class="hand caption">Broken twin → fixed twin completion benchmarks.</p>
+          </pt-layer>
+
+          <pt-layer cols="1..12 @phone:8..12" align-y="0" parallax="1 @phone:1.38">
+            <div class="media-frame media-frame--natural">
+              <img loading="lazy" decoding="async" src="img/work-dxts-vision.jpg" alt="DXTS simulated low-vision gaze view showing sharp focus near where the user looked while faint links remain smeared" />
+            </div>
+            <p class="hand caption">Simulated low-vision gaze pass (Marguerite, 200% zoom).</p>
+          </pt-layer>
+
+
+        </pt-row>
+      </pt-frame>
+
+      <!-- 02: Portamento -->
+      <pt-frame scene clip class="split-hero" min-height="100lvh">
+        <pt-layer cols="full @phone:6..right" pinned class="fill" style="z-index: 0">
+          <pt-anim
+            class="split-hero__media"
+            timeline="--pt-scene"
+            range="cover 0% exit-crossing 100%"
+            y-from="0lvh"
+            y-to="-10lvh"
+          >
+            <div class="pt-card">
+              <img loading="lazy" decoding="async" class="pt-card__bg" src="img/portamento-hero/highway.webp" alt="Mountain highway behind the animated Portamento collage wordmark" />
+            </div>
+          </pt-anim>
+          <a class="pt-card__title-link" href="https://portamento.drewschorno.com" target="_blank" rel="noopener" aria-label="Portamento live animated collage wordmark">
+            <div class="pt-card__stage" aria-hidden="true">
+              <pt-anim class="pt-card__word" style="opacity: 0.92" parallax="0.65">
+                <div class="pt-card__letter" style="--lw: 15.56%; background: #efe5cf; clip-path: polygon(3% 8%, 94% 5%, 97% 81%, 6% 84%)"></div>
+                <div class="pt-card__letter" style="--lw: 9.06%; background: #c9a77c; clip-path: polygon(3% 19%, 96% 19%, 96% 73%, 3% 74%)"></div>
+                <div class="pt-card__letter" style="--lw: 10.19%; background: #ceccc6; clip-path: polygon(6% 14%, 94% 13%, 96% 79%, 6% 79%)"></div>
+                <div class="pt-card__letter" style="--lw: 7.94%; background: #dce8d8; clip-path: polygon(5% 17%, 94% 17%, 96% 79%, 7% 80%)"></div>
+                <div class="pt-card__letter" style="--lw: 8.44%; background: #e6c6b2; clip-path: polygon(19% 21%, 96% 32%, 89% 73%, 4% 66%)"></div>
+                <div class="pt-card__letter" style="--lw: 14.94%; background: #f4f1e8; clip-path: polygon(3% 17%, 96% 16%, 98% 76%, 5% 78%)"></div>
+                <div class="pt-card__letter" style="--lw: 6.69%; background: #f0d4da; clip-path: polygon(5% 27%, 95% 27%, 97% 68%, 5% 67%)"></div>
+                <div class="pt-card__letter" style="--lw: 10.19%; background: #cadbe2; clip-path: polygon(7% 24%, 95% 17%, 90% 79%, 3% 71%)"></div>
+                <div class="pt-card__letter" style="--lw: 6.25%; background: #c9a77c; clip-path: polygon(6% 16%, 95% 17%, 92% 79%, 3% 78%)"></div>
+                <div class="pt-card__letter" style="--lw: 10.75%; background: #e4e0d6; clip-path: polygon(7% 20%, 95% 22%, 93% 80%, 5% 80%)"></div>
+              </pt-anim>
+              <pt-anim class="pt-card__word pt-card__word--ink" parallax="0.65">
+                <div class="pt-card__letter" style="--lw: 15.56%"><pt-filmstrip src="img/portamento-hero/letter-0-p.webp" frames="9" fps="6" shuffle="1"></pt-filmstrip></div>
+                <div class="pt-card__letter" style="--lw: 9.06%"><pt-filmstrip src="img/portamento-hero/letter-1-o1.webp" frames="9" fps="5.5" shuffle="3"></pt-filmstrip></div>
+                <div class="pt-card__letter" style="--lw: 10.19%"><pt-filmstrip src="img/portamento-hero/letter-2-r.webp" frames="9" fps="6.5" shuffle="5"></pt-filmstrip></div>
+                <div class="pt-card__letter" style="--lw: 7.94%"><pt-filmstrip src="img/portamento-hero/letter-3-t1.webp" frames="9" fps="6" shuffle="7"></pt-filmstrip></div>
+                <div class="pt-card__letter" style="--lw: 8.44%"><pt-filmstrip src="img/portamento-hero/letter-4-a.webp" frames="9" fps="7" shuffle="11"></pt-filmstrip></div>
+                <div class="pt-card__letter" style="--lw: 14.94%"><pt-filmstrip src="img/portamento-hero/letter-5-m.webp" frames="9" fps="5.5" shuffle="13"></pt-filmstrip></div>
+                <div class="pt-card__letter" style="--lw: 6.69%"><pt-filmstrip src="img/portamento-hero/letter-6-e.webp" frames="9" fps="6.5" shuffle="17"></pt-filmstrip></div>
+                <div class="pt-card__letter" style="--lw: 10.19%"><pt-filmstrip src="img/portamento-hero/letter-7-n.webp" frames="9" fps="5" shuffle="19"></pt-filmstrip></div>
+                <div class="pt-card__letter" style="--lw: 6.25%"><pt-filmstrip src="img/portamento-hero/letter-8-t2.webp" frames="9" fps="6" shuffle="23"></pt-filmstrip></div>
+                <div class="pt-card__letter" style="--lw: 10.75%"><pt-filmstrip src="img/portamento-hero/letter-9-o2.webp" frames="9" fps="5.5" shuffle="29"></pt-filmstrip></div>
+              </pt-anim>
+              <pt-anim class="pt-card__scribble-wrap" parallax="0.65">
+                <img loading="lazy" decoding="async" class="pt-card__scribble" src="img/portamento-hero/scribble.webp" alt="" />
+              </pt-anim>
+            </div>
+          </a>
+        </pt-layer>
+
+        <pt-row wrap stack-below="0px" class="split-hero__row">
+          <pt-layer cols="1..12 @phone:1..5" align-x="0" align-y="0.5" parallax="1 @phone:1.08">
+            <article class="split-hero__copy">
+              <h3 class="display project__title">Portamento</h3>
+              <p class="serif project__subtitle">A CSS-first animation + layout library for web narratives</p>
+              <p class="project__desc">
+                A layout and animation library for making narrative websites built on native CSS scroll animations and clever math that lets you set layouts in a way that scales smoothly rather than relying on breakpoints. Optional set of Web/React/Svelte components for syntactic sugar, but it's CSS-first (with only lightweight JavaScript for fallbacks). This library is a standardization of approaches from a decade+ of narrative sites
+              </p>
+              <a class="underline-link" href="https://portamento.drewschorno.com" target="_blank" rel="noopener">portamento.drewschorno.com ↗</a>
+            </article>
+          </pt-layer>
+        </pt-row>
+
+        <pt-row wrap stack-below="phone" row-gap="4.5rem" style="padding-bottom: 5rem">
+          <pt-layer cols="body" align-x="0.2"><h4 style="font-family: var(--font-hand); font-size: 3rem;">Demos (click to view):</h4></pt-layer>
+          <pt-layer cols="1..12 @phone:1..4" align-y="0.5" parallax="1 @phone:1.18">
+            <a class="media-frame media-frame--natural" href="https://portamento.drewschorno.com/demo/wallcloud/index.html" target="_blank" rel="noopener">
+              <img loading="lazy" decoding="async" src="img/work-portamento-wallcloud.webp" alt="Young Unknowns Wall Cloud interactive music site built with Portamento" />
+            </a>
+            <pt-text strokes="marker" color="#fff" reveal="none" class="hand caption caption--marker"><p>Young Unknowns — "Wall Cloud"</p></pt-text>
+          </pt-layer>
+
+          <pt-layer cols="1..12 @phone:5..8" align-y="0">
+            <a class="media-frame media-frame--natural" href="https://portamento.drewschorno.com/demo/gauntlet/index.html" target="_blank" rel="noopener">
+              <img loading="lazy" decoding="async" src="img/work-portamento-gauntlet.webp" alt="Throwing Down the Gauntlet interactive story demo built with Portamento" />
+            </a>
+            <pt-text strokes="marker" color="#fff" reveal="none" class="hand caption caption--marker"><p>Throwing Down the Gauntlet</p></pt-text>
+          </pt-layer>
+
+          <pt-layer cols="1..12 @phone:9..12" align-y="1" parallax="1 @phone:1.32">
+            <a class="media-frame media-frame--natural" href="../">
+              <img loading="lazy" decoding="async" src="img/work-portamento-zine.webp" alt="Original personal zine homepage rebuilt with Portamento" />
+            </a>
+            <pt-text strokes="marker" color="#fff" reveal="none" class="hand caption caption--marker"><p>Original zine homepage</p></pt-text>
+          </pt-layer>
+
+          <pt-layer cols="1..12 @phone:2..6" align-y="0.5">
+            <a class="media-frame media-frame--natural" href="https://portamento.drewschorno.com/demo/gather/index.html" target="_blank" rel="noopener">
+              <img loading="lazy" decoding="async" src="img/work-portamento-gather.webp" alt="Gather interactive site demo built with Portamento" />
+            </a>
+            <pt-text strokes="marker" color="#fff" reveal="none" class="hand caption caption--marker"><p>Gather</p></pt-text>
+          </pt-layer>
+
+          <pt-layer cols="1..12 @phone:7..11" align-y="0" parallax="1 @phone:1.24">
+            <a class="media-frame media-frame--natural" href="https://portamento.drewschorno.com/demo/lcc/index.html" target="_blank" rel="noopener">
+              <img loading="lazy" decoding="async" src="img/work-portamento-lcc.webp" alt="LCC interactive site demo built with Portamento" />
+            </a>
+            <pt-text strokes="marker" color="#fff" reveal="none" class="hand caption caption--marker"><p>LCC</p></pt-text>
+          </pt-layer>
+        </pt-row>
+      </pt-frame>
+
+      <!-- 03: Patina -->
+      <pt-frame scene clip class="split-hero" min-height="100lvh">
+        <pt-layer cols="full @phone:left..7" pinned class="fill" style="z-index: 0">
+          <pt-anim
+            class="split-hero__media"
+            timeline="--pt-scene"
+            range="cover 0% exit-crossing 100%"
+            y-from="0lvh"
+            y-to="-10lvh"
+          >
+            <div class="patina-hero" aria-hidden="true"></div>
+          </pt-anim>
+        </pt-layer>
+
+        <pt-layer cols="full @phone:left..7" pinned align-y="0.5" class="fill" style="pointer-events: none">
+          <pt-anim parallax="0.6">
+            <a class="patina-hero__title-link" href="mailto:dschorno@gmail.com?subject=Patina%20walkthrough" aria-label="Patina animated loading screen">
+              <div class="patina-hero__print" aria-hidden="true">
+                <img src="img/patina-hero/frames.webp" alt="" />
+              </div>
+            </a>
+          </pt-anim>
+        </pt-layer>
+
+        <pt-row wrap stack-below="0px" class="split-hero__row">
+          <pt-layer cols="1..12 @phone:8..12" align-x="0" align-y="0.5" parallax="1 @phone:1.08">
+            <article class="split-hero__copy">
+              <h3 class="display project__title">Patina</h3>
+              <p class="serif project__subtitle">Physics-based analog media simulator for stills &amp; video.</p>
+              <p class="project__desc">
+                Takes clean photos, vector art, or AI-generated imagery and runs it through physical print and broadcast pipelines: make it look like it's a real risograph print, or a photocopy of an inkjet print shot on VHS and displayed on a CRT. Under the hood is a Python engine modeling things like ink optics and paper fibers, paired with local ML models. The interface was designed by dogfooding DXTS.
+              </p>
+              <a class="underline-link" href="mailto:dschorno@gmail.com?subject=Patina%20walkthrough">Finished, unreleased — email for a walkthrough ↗</a>
+            </article>
+          </pt-layer>
+        </pt-row>
+
+        <pt-row wrap stack-below="phone" row-gap="2.25rem" style="padding-bottom: 4.5rem">
+          <pt-layer cols="1..12 @phone:2..11" align-y="0.5" parallax="1 @phone:1.12" style="z-index:2">
+            <a class="media-frame media-frame--natural" href="mailto:dschorno@gmail.com?subject=Patina%20walkthrough">
+              <img loading="lazy" decoding="async" src="img/work-patina-ui.webp" alt="Patina desktop interface showing a chained NTSC/VHS and Rotogravure pipeline with live preview" />
+            </a>
+            <pt-text strokes="marker" color="#fff" reveal="none" class="hand caption caption--marker"><p>Desktop UI: chained NTSC / VHS → Rotogravure pipeline.</p></pt-text>
+          </pt-layer>
+
+          <pt-layer cols="1..12 @phone:1..6" align-y="0.5" parallax="1 @phone:1.18" style="z-index:2">
+            <div class="media-frame media-frame--natural">
+              <img loading="lazy" decoding="async" src="img/work-patina-cows.webp" alt="Patina multi-ink overprint and halftone dot simulation of a repeating cow pattern" />
+            </div>
+            <pt-text strokes="marker" color="#fff" reveal="none" class="hand caption caption--marker"><p>Physically simulated flexography ink droplets at loupe scale.</p></pt-text>
+          </pt-layer>
+
+          <pt-layer cols="1..12 @phone:7..12" align-y="0" parallax="1 @phone:1.28">
+            <div class="media-frame media-frame--natural">
+              <img loading="lazy" decoding="async" src="img/work-patina-mask.webp" alt="Patina monochrome halftone screenprint simulation of a stylized mask face" />
+            </div>
+            <pt-text strokes="marker" color="#fff" reveal="none" class="hand caption caption--marker"><p>Laser printer + photocopy</p></pt-text>
+          </pt-layer>
+
+          <pt-layer cols="1..12 @phone:2..11" align-y="0.5" parallax="1 @phone:1.14" style="z-index:2">
+            <div class="media-frame media-frame--natural">
+              <img loading="lazy" decoding="async" src="img/work-patina-photocopy.webp" alt="Side-by-side comparison of a real photocopy taped to a wall on the left and Patina's physics-based toner streaking simulation on the right" />
+            </div>
+            <pt-text strokes="marker" color="#fff" reveal="none" class="hand caption caption--marker"><p>Real photocopy taped to a wall (left) vs. Patina simulation (right).</p></pt-text>
+          </pt-layer>
+        </pt-row>
+      </pt-frame>
+
+      <!-- 04: Rooster King -->
+      <pt-frame scene clip class="split-hero" min-height="100lvh">
+        <pt-layer cols="full @phone:6..right" pinned class="fill" style="z-index: 0">
+          <pt-anim
+            class="split-hero__media"
+            timeline="--pt-scene"
+            range="cover 0% exit-crossing 100%"
+            y-from="0lvh"
+            y-to="-10lvh"
+          >
+            <div class="rk-hero" aria-hidden="true">
+              <div class="rk-hero__bg"></div>
+              <img loading="lazy" decoding="async" class="rk-hero__face" src="img/rk-title/face_optim.webp" alt="" />
+              <pt-anim class="rk-hero__eye-fade" timeline="--pt-scene" range="contain 0% contain 35%" opacity-from="1" opacity-to="0">
+                <div class="rk-hero__eye"></div>
+              </pt-anim>
+              <pt-anim class="rk-hero__eye2-wrap" timeline="--pt-scene" range="contain 0% contain 35%" opacity-from="1" opacity-to="0">
+                <div class="rk-hero__eye2"></div>
+              </pt-anim>
+            </div>
+          </pt-anim>
+        </pt-layer>
+
+        <pt-layer cols="full @phone:6..right" pinned align-y="0.5" class="fill rk-hero__title-stage" blend="hard-light" style="pointer-events: none">
+          <pt-anim parallax="0.6">
+            <a class="rk-hero__title-link" href="https://roosterking.drewschorno.com" target="_blank" rel="noopener" aria-label="Rooster King live animated homepage">
+              <span class="rk-hero__title" aria-hidden="true">Rooster<br />King</span>
+            </a>
+          </pt-anim>
+        </pt-layer>
+
+        <pt-row wrap stack-below="0px" class="split-hero__row">
+          <pt-layer cols="1..12 @phone:1..5" align-x="0" align-y="0.5" parallax="1 @phone:1.08">
+            <article class="split-hero__copy">
+              <h3 class="display project__title">Rooster King</h3>
+              <p class="serif project__subtitle">Zine, album, and multimedia collage</p>
+              <p class="project__desc">
+                Seven stories leading up to when my life fell apart, assembled from two decades of visual ephemera. Writing, design, illustration, original songs, and code all by me alone. Nominated for a Webby Award and was featured on the front page of Hacker News.
+              </p>
+              <a class="underline-link" href="https://roosterking.drewschorno.com" target="_blank" rel="noopener">roosterking.drewschorno.com ↗</a>
+            </article>
+          </pt-layer>
+        </pt-row>
+        <pt-row wrap stack-below="phone" row-gap="5.5rem" style="padding-bottom: clamp(4rem, 7vw, 6rem)">
+          <pt-layer cols="1..12 @phone:1..6" align-y="0" parallax="1 @phone:1.12">
+            <a class="media-frame media-frame--natural" href="https://roosterking.drewschorno.com/lighthouse.html" target="_blank" rel="noopener">
+              <video autoplay loop muted playsinline>
+                <source src="img/work-rk-lighthouse.mp4?v=2" type="video/mp4" />
+              </video>
+            </a>
+            <pt-text strokes="marker" color="#fff" reveal="none" class="hand caption caption--marker"><p>Ch. 1 — Lighthouse.</p></pt-text>
+          </pt-layer>
+
+          <pt-layer cols="1..12 @phone:7..12" align-y="0.5" parallax="1 @phone:1.34">
+            <a class="media-frame media-frame--natural" href="https://roosterking.drewschorno.com/funnel.html" target="_blank" rel="noopener">
+              <video autoplay loop muted playsinline>
+                <source src="img/work-rk-funnel.mp4?v=2" type="video/mp4" />
+              </video>
+            </a>
+            <pt-text strokes="marker" color="#fff" reveal="none" class="hand caption caption--marker"><p>Ch. 5 — Funnel.</p></pt-text>
+          </pt-layer>
+
+          <pt-layer cols="body" align-x="0.2"><pt-text strokes="marker" color="#fff" reveal="none" class="hand caption caption--marker"><p>Rooster King live, San Francisco:</p></pt-text></pt-layer>
+
+          <pt-layer cols="1..12 @phone:1..4" align-y="0.5" parallax="1 @phone:1.2">
+            <div class="media-frame media-frame--natural">
+              <img loading="lazy" decoding="async" src="img/work-rk-reading-2.webp" alt="Drew Schorno performing a live reading of Rooster King beside a large screen displaying the site" />
+            </div>
+          </pt-layer>
+
+          <pt-layer cols="1..12 @phone:5..8" align-y="0">
+            <div class="media-frame media-frame--natural">
+              <img loading="lazy" decoding="async" src="img/work-rk-reading-3.webp" alt="Drew Schorno standing at the microphone next to the glowing Rooster King title screen" />
+            </div>
+            
+          </pt-layer>
+
+          <pt-layer cols="1..12 @phone:9..12" align-y="1" parallax="1 @phone:1.32">
+            <div class="media-frame media-frame--natural">
+              <img loading="lazy" decoding="async" src="img/work-rk-reading-1.webp" alt="Close-up of Drew Schorno at the microphone with painted face during a live Rooster King reading" />
+            </div>
+          </pt-layer>
+        </pt-row>
+      </pt-frame>
+
+      <!-- Earlier Work -->
+      <pt-frame scene id="earlier" class="ledger">
+        <pt-layer cols="body" class="fill section-head">
+          <div class="inline-row section-head__rule" style="justify-content: space-between; align-items: baseline">
+            <h2 class="display section-head__title">Earlier Work &amp; Impact</h2>
+            <span class="hand section-head__meta">2010 – 2023</span>
+          </div>
+        </pt-layer>
+
+        <pt-row stack-below="phone" row-gap="0.35rem" class="ledger__row">
+          <pt-layer cols="1..2" align-x="0" align-y="0"><span class="mono ledger__year">2020</span></pt-layer>
+          <pt-layer cols="3..5" align-x="0" align-y="0">
+            <div class="hand ledger__name">Date Me Doc<span class="mono ledger__role">Format Invention</span></div>
+          </pt-layer>
+          <pt-layer cols="6..12" align-x="0" align-y="0">
+            <p class="ledger__detail">
+              Created the viral DIY Google Docs dating profile format. Used by thousands of people, inspired 3+ startups, and was covered by <strong>The New York Times style section, Wired, The Guardian, and Business Insider</strong>.
+            </p>
+          </pt-layer>
+        </pt-row>
+
+        <pt-row stack-below="phone" row-gap="0.35rem" class="ledger__row">
+          <pt-layer cols="1..2" align-x="0" align-y="0"><span class="mono ledger__year">2018 – 2019</span></pt-layer>
+          <pt-layer cols="3..5" align-x="0" align-y="0">
+            <div class="hand ledger__name">Ganaz (Techstars '18)<span class="mono ledger__role">Lead Product Designer / UX Eng</span></div>
+          </pt-layer>
+          <pt-layer cols="6..12" align-x="0" align-y="0">
+            <p class="ledger__detail">
+              Conducted field research on farms with migrant workers and managers; designed and front-end coded the workforce management platform as a <strong>bilingual React MVP in a 2-month sprint</strong>, with the UX quickly becoming the product's core differentiator.
+            </p>
+          </pt-layer>
+        </pt-row>
+
+        <pt-row stack-below="phone" row-gap="0.35rem" class="ledger__row">
+          <pt-layer cols="1..2" align-x="0" align-y="0"><span class="mono ledger__year">2015 – 2016</span></pt-layer>
+          <pt-layer cols="3..5" align-x="0" align-y="0">
+            <div class="hand ledger__name">Expertise.com<span class="mono ledger__role">Design &amp; Content Ops / UX Eng</span></div>
+          </pt-layer>
+          <pt-layer cols="6..12" align-x="0" align-y="0">
+            <p class="ledger__detail">
+              Hired <strong>35+ writers &amp; 5 designers</strong> to power an editorial engine that ranked and reviewed over 50,000 businesses. Engineered React templates &amp; Python pipelines. Brought the cost per inbound link down from $350 to $3.50, and grew organic traffic <strong>50×</strong> (200 → 10,000 daily visitors; $1K → $600K SEMrush value).
+            </p>
+          </pt-layer>
+        </pt-row>
+
+        <pt-row stack-below="phone" row-gap="0.35rem" class="ledger__row">
+          <pt-layer cols="1..2" align-x="0" align-y="0"><span class="mono ledger__year">2011 – 2015</span></pt-layer>
+          <pt-layer cols="3..5" align-x="0" align-y="0">
+            <div class="hand ledger__name">The Orchard (Sony Music)<span class="mono ledger__role">Product Design Lead</span></div>
+          </pt-layer>
+          <pt-layer cols="6..12" align-x="0" align-y="0">
+            <p class="ledger__detail">
+              Reverse-engineered a design system to unify a sprawling legacy product suite, trained a 10-person team to ship 30–50 album covers/day, and designed an album cover for <strong>Pitbull</strong>.
+            </p>
+          </pt-layer>
+        </pt-row>
+
+        <pt-row stack-below="phone" row-gap="0.35rem" class="ledger__row">
+          <pt-layer cols="1..2" align-x="0" align-y="0"><span class="mono ledger__year">2010 – 2011</span></pt-layer>
+          <pt-layer cols="3..5" align-x="0" align-y="0">
+            <div class="hand ledger__name">Welcome to Pine Point<span class="mono ledger__role">NFB / The Goggles</span></div>
+          </pt-layer>
+          <pt-layer cols="6..12" align-x="0" align-y="0">
+            <p class="ledger__detail">
+              Design, illustration, motion, and sound for an interactive documentary about an abandoned northern Canadian mining town. <strong>2× Webby Awards</strong>; called <em>"tragically divine"</em> in The New York Times a decade after release.
+            </p>
+          </pt-layer>
+        </pt-row>
+      </pt-frame>
+
+      <!-- Secretary Callout -->
+      <pt-frame scene clip min-height="85lvh">
+        <pt-layer cols="full" pinned style="z-index: 0">
+          <pt-anim
+            class="hero__photo"
+            timeline="--pt-scene"
+            range="cover 0% exit-crossing 100%"
+            y-from="0lvh"
+            y-to="-11lvh"
+          >
+            <img loading="lazy" decoding="async" src="img/work-secretary-patina.webp" alt="Risograph-printed vintage secretary with heels on the desk and Drew's illustrated moustache face on the phone" style="object-position: 62% 28%" />
+          </pt-anim>
+        </pt-layer>
+
+        <pt-row stack-below="0px" class="hero__content" style="min-height: 85lvh">
+          <pt-layer cols="1..12 @phone:1..5" align-x="0" align-y="0.5" class="fill" parallax="1 @phone:1.18">
+            <pt-surface kind="paper:cream" pad="lg" reveal="none">
+              <h3 class="display project__title">Meet my secretary</h3>
+              <p class="project__desc">
+                She may be a pill but dammit, she's the best in the business. Talk to her about my tweets, essays, or work history: she's got RAG access and she's seen it all
+              </p>
+              <p class="project__desc">
+                Make sure to hit the read aloud button, I pay her nothing and the voice alone is worth double that.
+              </p>
+              <a class="btn btn--primary" href="https://secretary.drewschorno.com" target="_blank" rel="noopener">Chat with my secretary ↗</a>
+            </pt-surface>
+          </pt-layer>
+        </pt-row>
+      </pt-frame>
+
+      <!-- Writing -->
+      <pt-frame scene id="writing" class="writing">
+        <pt-layer cols="body" class="fill section-head">
+          <div class="inline-row section-head__rule" style="justify-content: space-between; align-items: baseline">
+            <h2 class="display section-head__title">Selected Writing</h2>
+            <span class="hand section-head__meta">arcove.substack.com</span>
+          </div>
+        </pt-layer>
+
+        <pt-row stack-below="phone" row-gap="2rem">
+          <pt-layer cols="1..4" align-x="0" align-y="0">
+            <p class="writing__intro">
+              I write essays and short fiction that blend memoir, internet culture, and fringe theory to explore how invisible systems—from algorithms and media formats to our own bodies and minds—shape who we are.
+            </p>
+            <p class="mono writing__stats">
+              1,000+ Substack subscribers<br /><br />
+              WordPress-sponsored resident, Inkhaven 2026 (30 essays in 30 days)<br /><br />
+              Manifund Essay Prize honorable mention (short fiction)
+            </p>
+            <a class="underline-link" href="https://arcove.substack.com" target="_blank" rel="noopener">Read all on Substack ↗</a>
+          </pt-layer>
+
+          <pt-layer cols="5..12" align-x="0" align-y="0" class="fill" parallax="1 @phone:1.16">
+            <ul class="essay-list">
+              <li>
+                <a href="https://arcove.substack.com/p/generative-adversarial-relationships" target="_blank" rel="noopener">
+                  <span>
+                    <span class="hand essay-list__title">Generative Adversarial Relationships</span>
+                    <span class="essay-list__sub">Human creative systems through the lens of our AI counterparts</span>
+                  </span>
+                  <span class="mono essay-list__arrow">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://arcove.substack.com/p/the-form-of-formats" target="_blank" rel="noopener">
+                  <span>
+                    <span class="hand essay-list__title">The Form of Formats</span>
+                    <span class="essay-list__sub">How to play a game that doesn't exist</span>
+                  </span>
+                  <span class="mono essay-list__arrow">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://arcove.substack.com/p/kamikaze-dreaming" target="_blank" rel="noopener">
+                  <span>
+                    <span class="hand essay-list__title">Kamikaze Dreaming</span>
+                    <span class="essay-list__sub">An antiresume</span>
+                  </span>
+                  <span class="mono essay-list__arrow">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://arcove.substack.com/p/six-masks" target="_blank" rel="noopener">
+                  <span>
+                    <span class="hand essay-list__title">Six Masks</span>
+                    <span class="essay-list__sub">A memoir of my time in clown school</span>
+                  </span>
+                  <span class="mono essay-list__arrow">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://arcove.substack.com/p/units-of-breath" target="_blank" rel="noopener">
+                  <span>
+                    <span class="hand essay-list__title">Units of Breath</span>
+                    <span class="essay-list__sub">How do you measure your life</span>
+                  </span>
+                  <span class="mono essay-list__arrow">↗</span>
+                </a>
+              </li>
+            </ul>
+          </pt-layer>
+        </pt-row>
+      </pt-frame>
+    </main>
+
+    <!-- Footer / Work With Me -->
+    <pt-frame scene id="contact" class="footer" role="contentinfo">
+      <pt-row stack-below="phone" row-gap="2.5rem">
+        <pt-layer cols="1..6" align-x="0" align-y="0" y-from="0px @phone:2.5rem" y-to="0px" timeline="--pt-scene" range="entry 0% entry 100%">
+          <h2 class="display footer__title">Let's build something</h2>
+          <p class="footer__lead">
+            I'm based in San Francisco and available for part-time work, creative collaborations, or the right full-time gig. Let me know what you're working on.
+          </p>
+          <a class="mono footer__email" href="mailto:dschorno@gmail.com">dschorno@gmail.com</a>
+        </pt-layer>
+
+        <pt-layer cols="7..12" align-x="0" align-y="0" class="fill" y-from="0px @phone:5rem" y-to="0px" timeline="--pt-scene" range="entry 0% entry 100%">
+          <ul class="footer__offers">
+            <li>
+              <span class="hand footer__offer-title">Design Engineering &amp; Prototyping</span>
+              <p class="footer__offer-desc">Interfaces, design systems, and agentic tools (React, TypeScript, Svelte, Python, CSS).</p>
+            </li>
+            <li>
+              <span class="hand footer__offer-title">Interactive Marketing &amp; Narrative Websites</span>
+              <p class="footer__offer-desc">Distinctive, high-craft brand and product storytelling sites</p>
+            </li>
+            <li>
+              <span class="hand footer__offer-title">Essays &amp; Narrative Strategy</span>
+              <p class="footer__offer-desc">Long-form technical and cultural writing on AI, design, and new media.</p>
+            </li>
+          </ul>
+        </pt-layer>
+      </pt-row>
+    </pt-frame>
+
+    <a class="scrollnag" href="#work" aria-label="Scroll to projects">Scroll<span class="arrow" style="--duration: 900ms"></span><span class="arrow" style="--duration: 800ms"></span><span class="arrow" style="--duration: 700ms"></span></a>
+
+    <script src="../portamento/portamento.js?v=0.2.0"></script>
+    <script src="../portamento/text.js?v=0.2.0"></script>
+    <script>
+      portamento.setPackBase(new URL("../portamento/packs/", location.href).href);
+      portamento.initFallback();
+      portamento.keepPlaceOnResize();
+      {
+        const heroImg = document.querySelector('img[src="img/drew-portrait.webp"]');
+        const heroStroke = document.querySelector('.hero__lead');
+        const strokeReady = !heroStroke || heroStroke.querySelector(".pt-stroke")
+          ? Promise.resolve()
+          : new Promise((resolve) => {
+              const mo = new MutationObserver(() => {
+                if (heroStroke.querySelector(".pt-stroke")) {
+                  mo.disconnect();
+                  resolve();
+                }
+              });
+              mo.observe(heroStroke, { childList: true, subtree: true });
+            });
+        const ready = [
+          heroImg?.decode ? heroImg.decode().catch(() => {}) : Promise.resolve(),
+          document.fonts ? document.fonts.ready : Promise.resolve(),
+          strokeReady,
+        ];
+        const reveal = () => requestAnimationFrame(() => document.documentElement.classList.remove("is-loading"));
+        Promise.race([Promise.all(ready), new Promise((r) => setTimeout(r, 1800))]).then(reveal);
+      }
+
+
+      const nag = document.querySelector(".scrollnag");
+      let scrollable = false;
+      const syncNag = () => nag.classList.toggle("visible", scrollable && window.scrollY === 0);
+      setTimeout(() => {
+        scrollable = document.documentElement.scrollHeight > window.innerHeight;
+        syncNag();
+      }, 3000);
+      window.addEventListener("scroll", syncNag, { passive: true });
+    </script>
+  </body>
+</html>
