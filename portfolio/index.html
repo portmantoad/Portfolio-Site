@@ -465,9 +465,7 @@
         <pt-row wrap stack-below="phone" row-gap="3rem">
           <pt-layer cols="full @phone:1..7" align-y="0.5" parallax="1 @phone:1.22">
             <a class="media-frame media-frame--natural" href="https://github.com/portmantoad/dxts" target="_blank" rel="noopener">
-              <video autoplay loop muted playsinline poster="img/work-dxts.webp">
-                <source src="img/dxts-misfits-patina.mp4" type="video/mp4" />
-              </video>
+              <img loading="lazy" decoding="async" src="img/dxts-misfits-patina.webp" alt="DXTS risograph mascot animation" />
             </a>
             <p class="hand caption">Three agents: /cardshark (IA), /peeper (critique), and /homunc (playtesting).</p>
           </pt-layer>
@@ -985,6 +983,10 @@
         const reveal = () => {
           void document.body.offsetHeight;
           requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("is-loading")));
+          document.querySelectorAll("video[autoplay]").forEach((v) => {
+            v.muted = true;
+            v.play().catch(() => {});
+          });
         };
         Promise.race([Promise.all(ready), new Promise((r) => setTimeout(r, 1800))]).then(() => setTimeout(reveal, 80));
       }
