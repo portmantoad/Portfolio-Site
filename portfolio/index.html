@@ -201,6 +201,7 @@
       .hero__title { font-size: clamp(2.4rem, 7.5vw, 5.2rem); line-height: 1.02; margin: 0; }
       .hero__lead { font-size: clamp(1.32rem, 1.85vw, 1.6rem); line-height: 1.48; margin: 0; filter: invert(); }
       .hero__lead p { margin: 0; }
+      @media (min-width: 900px) { .hero__lead-layer { mix-blend-mode: multiply; } }
       .hero__avail { font-size: 0.95rem; color: var(--ink-muted); max-width: 48ch; margin-bottom: 1.1rem; }
       .inline-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.1rem; }
 
@@ -456,7 +457,7 @@
             <h1 class="display hero__title">DESIGN, CODE, WRITING</h1>
           </pt-layer>
 
-          <pt-layer cols="1..12 @phone:7..12" align-x="0" class="fill" blend="multiply" timeline="--pt-scene" range="exit-crossing 0% exit-crossing 100%" y-from="0px" y-to="0px @phone:-2rem">
+          <pt-layer cols="1..12 @phone:7..12" align-x="0" class="fill hero__lead-layer" timeline="--pt-scene" range="exit-crossing 0% exit-crossing 100%" y-from="0px" y-to="0px @phone:-2rem">
             <pt-text strokes="marker" color="#fff" reveal="none" class="hand hero__lead">
               <p>My name is Drew Schorno and I'm a design engineer, writer, and clown school graduate based in San Francisco. At bars I like to tell people that I designed an album cover for Pitbull and was the inventor of the Date Me Doc<sup>TM</sup>. Currently vibecoding AI-driven UX testing suites, physics-based media simulators, and tools for building multimedia narrative websites.</p>
             </pt-text>
